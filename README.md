@@ -1,56 +1,55 @@
 # Pizza & Döner Empire
 
-Een kleine idle game voor **Android** en **iOS**, gemaakt met Kotlin en Compose
-Multiplatform. Dezelfde code en dezelfde interface worden op beide platformen
-gebruikt.
+A small idle game for **Android** and **iOS**, built with Kotlin and Compose
+Multiplatform. The same code and the same interface are used on both platforms.
 
-> **Status:** speelbaar prototype. Er zijn nog geen automatische tests.
+> **Status:** playable prototype. There are no automated tests yet.
 
-## De pagina's
+## The pages
 
-| Tab              | Wat het doet                                                                 |
-| ---------------- | ---------------------------------------------------------------------------- |
-| **Keuken**       | Tik om gerechten te koken en koop keukenstations die daarna vanzelf koken.    |
-| **Serveren**     | Verkoop de gerechten op de toonbank voor geld. Dit is de enige inkomstenbron. |
-| **Onderzoek**    | Investeer geld om nieuwe stations en bonussen vrij te spelen.                |
-| **Filiaal**      | Reset je huidige run voor een permanente productievermenigvuldiger.          |
-| **Statistieken** | Een overzicht van je geld, productie, onderzoek en stations.                 |
+| Tab          | What it does                                                                 |
+| ------------ | ---------------------------------------------------------------------------- |
+| **Kitchen**  | Tap to cook dishes and buy kitchen stations that then cook automatically.     |
+| **Serve**    | Sell the dishes on the counter for money. This is the only source of income. |
+| **Research** | Invest money to unlock new stations and bonuses.                             |
+| **Branch**   | Reset your current run for a permanent production multiplier.                |
+| **Stats**    | An overview of your money, production, research and stations.                |
 
-Het spelverloop is kort samen te vatten:
+The game loop is easy to summarise:
 
-**koken → serveren → geld verdienen → stations kopen → onderzoek doen →
-een filiaal openen → opnieuw beginnen met een multiplier.**
+**cook → serve → earn money → buy stations → research → open a branch → start
+again with a multiplier.**
 
-Een paar basisregels:
+A few basic rules:
 
-- Alleen de **pizzaoven** is aan het begin beschikbaar. Andere stations moet je
-  eerst vrijspelen met onderzoek.
-- Elk **50e station van hetzelfde type** verdubbelt de productie van dat type.
-- **Ober** heeft vijf niveaus. Elk niveau verkoopt automatisch 20% van nieuw
-  gekookte gerechten; op niveau 5 wordt alles automatisch verkocht.
-- **Onderzoek verdwijnt** als je een filiaal opent. Je levenslange statistieken
-  en de filiaalmultiplier blijven bewaard.
-- Je verdient ook geld terwijl de app dicht is, tot maximaal **8 uur**.
+- Only the **pizza oven** is available at the start. Other stations must be
+  unlocked through research first.
+- Every **50th station of the same type** doubles that type's output.
+- **Waiters** have five levels. Each level automatically sells 20% of newly
+  cooked dishes; at level 5 everything is sold automatically.
+- **Research is lost** when you open a branch. Your lifetime stats and the
+  branch multiplier are kept.
+- You also earn money while the app is closed, for up to **8 hours**.
 
-## Project starten
+## Running the project
 
-### Wat je nodig hebt
+### What you need
 
-- **JDK 17 of nieuwer** (JDK 21 aanbevolen).
-- **Android SDK** via Android Studio, of `ANDROID_HOME` ingesteld.
-- **macOS met Xcode 16 of nieuwer** voor de iOS-versie.
-- Internet bij de eerste build, zodat Gradle de dependencies kan downloaden.
+- **JDK 17 or newer** (JDK 21 recommended).
+- **Android SDK** through Android Studio, or `ANDROID_HOME` set.
+- **macOS with Xcode 16 or newer** for the iOS version.
+- Internet on the first build, so Gradle can download the dependencies.
 
 ### Android
 
-Open de projectmap in Android Studio en start de `androidApp`-configuratie, of
-gebruik de terminal:
+Open the project folder in Android Studio and run the `androidApp`
+configuration, or use the terminal:
 
 ```bash
 ./gradlew :androidApp:assembleDebug
 ```
 
-De APK komt in `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
+The APK is written to `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
 
 ### iOS
 
@@ -58,64 +57,64 @@ De APK komt in `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
 open iosApp/iosApp.xcodeproj
 ```
 
-Kies het `iosApp`-schema en een iPhone-simulator, en druk op Run. Voor een echt
-toestel vul je je Apple Team ID in `iosApp/Configuration/Config.xcconfig` in en
-kies je een eigen bundle identifier.
+Select the `iosApp` scheme and an iPhone simulator, then press Run. For a real
+device, fill in your Apple Team ID in `iosApp/Configuration/Config.xcconfig`
+and choose your own bundle identifier.
 
-## Projectstructuur
+## Project structure
 
 ```text
 .
-├── shared/     # alle gamecode en schermen (gedeeld door Android en iOS)
-├── androidApp/ # Android-startpunt
-└── iosApp/     # iOS-startpunt en Xcode-project
+├── shared/     # all game code and screens (shared by Android and iOS)
+├── androidApp/ # Android entry point
+└── iosApp/     # iOS entry point and Xcode project
 ```
 
-De belangrijkste bestanden in `shared/src/commonMain/kotlin/com/example/idlegame/`:
+The most important files in
+`shared/src/commonMain/kotlin/com/example/idlegame/`:
 
-| Bestand            | Functie                                                   |
-| ------------------ | --------------------------------------------------------- |
-| `Game.kt`          | Alle spelregels, getallen en berekeningen.                |
-| `App.kt`           | De app zelf: game-loop, opslaan, tabs en dialogen.        |
-| `save.kt`          | Voortgang opslaan, laden en offline-inkomsten berekenen.  |
-| `GamePage.kt`      | Gedeelde layout voor alle pagina's.                       |
-| `KitchenScreen.kt` | De Keuken-pagina.                                         |
-| `ServeScreen.kt`   | De Serveren-pagina.                                       |
-| `ResearchScreen.kt`| De Onderzoek-pagina.                                      |
-| `BranchScreen.kt`  | De Filiaal-pagina.                                        |
-| `StatsScreen.kt`   | De Statistieken-pagina.                                   |
+| File               | Purpose                                                     |
+| ------------------ | ----------------------------------------------------------- |
+| `Game.kt`          | All game rules, numbers and calculations.                   |
+| `App.kt`           | The app itself: game loop, saving, tabs and dialogs.        |
+| `save.kt`          | Saving and loading progress, and offline earnings.          |
+| `GamePage.kt`      | Shared layout for every page.                               |
+| `KitchenScreen.kt` | The Kitchen page.                                           |
+| `ServeScreen.kt`   | The Serve page.                                             |
+| `ResearchScreen.kt`| The Research page.                                          |
+| `BranchScreen.kt`  | The Branch page.                                            |
+| `StatsScreen.kt`   | The Stats page.                                             |
 
-## Hoe de code werkt
+## How the code works
 
-De code scheidt de **spelregels** van de **schermen**.
+The code separates the **game rules** from the **screens**.
 
-1. **`Game.kt` bevat de regels.** `GameState` is één momentopname van het hele
-   restaurant: geld, gerechten, stations, onderzoek en filiaalniveau. Functies
-   zoals `tap()`, `buyStation()` en `fundResearch()` veranderen niets direct,
-   maar geven een **nieuwe** `GameState` terug. Daardoor weet Compose dat het
-   scherm opnieuw getekend moet worden.
-2. **De schermbestanden tekenen alleen de interface.** Elk scherm krijgt de
-   huidige `GameState` en een callback zoals `onGameChange`. Als de speler op
-   een knop drukt, roept het scherm een spelfunctie aan en stuurt het resultaat
-   terug naar `App.kt`.
-3. **`App.kt` verbindt alles.** Het laadt de save, houdt de huidige state bij,
-   laat de game elke 100 ms opschieten, slaat elke 2 seconden op en toont de
-   gekozen tab en eventuele dialogen.
-4. **`save.kt` bewaart de voortgang** lokaal op het toestel en berekent wat je
-   hebt verdiend terwijl de app dicht was.
-5. **`GamePage.kt` zorgt voor dezelfde titel, padding en scrollbaarheid** op
-   elke pagina.
+1. **`Game.kt` contains the rules.** `GameState` is one snapshot of the whole
+   restaurant: money, dishes, stations, research and branch level. Functions
+   like `tap()`, `buyStation()` and `fundResearch()` do not change anything
+   directly; they return a **new** `GameState`. That is how Compose knows it has
+   to redraw the screen.
+2. **The screen files only draw the interface.** Each screen receives the
+   current `GameState` and a callback such as `onGameChange`. When the player
+   presses a button, the screen calls a game function and sends the result back
+   to `App.kt`.
+3. **`App.kt` connects everything.** It loads the save, keeps the current state,
+   advances the game every 100 ms, saves every 2 seconds, and shows the selected
+   tab and any dialogs.
+4. **`save.kt` stores progress** locally on the device and calculates what you
+   earned while the app was closed.
+5. **`GamePage.kt` provides the same title, padding and scrolling** on every
+   page.
 
-Een handige leesvolgorde is: `Game.kt` → één schermbestand → `App.kt` →
-`save.kt`.
+A useful reading order is: `Game.kt` → one screen file → `App.kt` → `save.kt`.
 
 ## Privacy
 
-- Geen login, geen analytics en geen internettoestemming.
-- Je voortgang staat alleen op je eigen toestel.
-- De opgeslagen voortgang is niet versleuteld. Bij een singleplayer-game is dat
-  bewust, maar iemand met toegang tot het toestel kan de voortgang aanpassen.
+- No login, no analytics and no internet permission.
+- Your progress is stored only on your own device.
+- The saved progress is not encrypted. That is intentional for a single-player
+  game, but someone with access to the device can edit their progress.
 
-## Licentie
+## License
 
-Dit project valt onder de MIT-licentie. Zie `LICENSE` voor de volledige tekst.
+This project is released under the MIT License. See `LICENSE` for the full text.
