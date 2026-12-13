@@ -1,0 +1,42 @@
+# Build output and caches
+*.iml
+.kotlin
+.gradle
+**/build/
+!src/**/build/
+captures
+.externalNativeBuild
+.cxx
+node_modules/
+
+# Local machine settings (contains SDK paths, etc.)
+local.properties
+.idea/
+.DS_Store
+
+# Xcode user-specific files
+xcuserdata
+DerivedData/
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Secrets, signing files, and service configs (never commit these)
+.env
+.env.*
+secrets.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Crash dumps
+*.hprof
